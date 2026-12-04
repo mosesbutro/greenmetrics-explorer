@@ -1,7 +1,7 @@
 
-import { getWorldBankIndicator } from "./worldBankAPI.js";
-import { getNigeriaCO2Data } from "./owidAPI.js";
-import { normalizeIndicator } from "./dataUtils.js";
+import { getWorldBankIndicator } from "./services/worldBankAPI.js";
+import { getNigeriaCO2Data } from "./services/owidAPI.js";
+import { normalizeIndicator } from "./modules/indicators.js";
 
 let indicators = [];
 
