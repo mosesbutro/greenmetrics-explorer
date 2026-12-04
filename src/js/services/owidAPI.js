@@ -1,34 +1,7 @@
+import { parseCSVLine } from "../utils/csvParser.js";
 
 const OWID_URL =
   "https://ourworldindata.org/grapher/co-emissions-per-capita.csv?v=1&csvType=full&useColumnShortNames=false";
-
-// Read one CSV row, respecting quoted fields.
-function parseCSVLine(line) {
-  const fields = [];
-  let field = "";
-  let insideQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
-
-    if (char === '"') {
-      if (insideQuotes && line[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else {
-        insideQuotes = !insideQuotes;
-      }
-    } else if (char === "," && !insideQuotes) {
-      fields.push(field);
-      field = "";
-    } else {
-      field += char;
-    }
-  }
-
-  fields.push(field);
-  return fields;
-}
 
 export async function getNigeriaCO2Data() {
   try {
