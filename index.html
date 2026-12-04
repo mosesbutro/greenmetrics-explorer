@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="./scripts/main.js"></script>
+    <link rel="stylesheet" href="./styles/styles.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>GreenMetrics Explorer</h1>
+            <p>Explore Nigeria's environmental sustainability indicators.</p>
+        </header>
+    
+        <section id="indicators-container">
+            <h2>Environmental Indicators</h2>
+            <p id="loading-message">Loading environmental data...</p>
+        </section>
+        <section id="charts-container">
+            <h2>Historical Environmental Trends</h2>
+        
+            <div class="chart-card">
+                <h3>Forest Area</h3>
+                <canvas id="forest-chart"></canvas>
+            </div>
+        
+            <div class="chart-card">
+                <h3>Renewable Energy Consumption</h3>
+                <canvas id="renewable-chart"></canvas>
+            </div>
+        
+            <div class="chart-card">
+                <h3>CO2 Emissions Per Capita</h3>
+                <canvas id="co2-chart"></canvas>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
