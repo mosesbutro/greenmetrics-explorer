@@ -2,6 +2,7 @@
 import { getWorldBankIndicator } from "./services/worldBankAPI.js";
 import { getNigeriaCO2Data } from "./services/owidAPI.js";
 import { normalizeIndicator } from "./modules/indicators.js";
+import { displayIndicators } from "./modules/dashboard.js";
 
 let indicators = [];
 
@@ -38,41 +39,6 @@ function inspectDataset(name, observations, unit) {
   if (missingYears.length > 0) {
     console.log("Missing years:", missingYears);
   }
-}
-
-function displayIndicators(indicators) {
-  const container = document.querySelector("#indicators-container");
-  const loadingMessage = document.querySelector("#loading-message");
-
-  loadingMessage.remove();
-
-  indicators.forEach(indicator => {
-    const card = document.createElement("article");
-    card.classList.add("indicator-card");
-
-    card.innerHTML = `
-      <h3>${indicator.name}</h3>
-      <p>${indicator.description}</p>
-      <div class="indicator-value">
-        <span>${indicator.latestObservation.value.toFixed(2)}</span>
-        <small>${indicator.unit}</small>
-      </div>
-      <p>
-        <strong>Reporting year:</strong>
-        ${indicator.latestObservation.year}
-      </p>
-      <p>
-        <strong>Historical coverage:</strong>
-        ${indicator.earliestYear}–${indicator.latestYear}
-      </p>
-      <p>
-        <strong>Data source:</strong>
-        ${indicator.source}
-      </p>
-    `;
-
-    container.appendChild(card);
-  });
 }
 
 async function testAPIs() {
