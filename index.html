@@ -3,40 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>GreenMetrics Explorer | Nigeria Environmental Dashboard</title>
     <script type="module" src="./src/js/main.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="./src/css/style.css">
     <link rel="icon" href="data:,">
 </head>
 <body>
-    <main>
-        <header>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="#home" class="brand">
+                <span class="brand-name">GreenMetrics Explorer</span>
+            </a>
+
+            <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#indicator-info">About</a>
+                <a href="#sources">Sources</a>
+            </nav>
+
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="main-navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="home">
+        <section class="intro-section">
             <h1>GreenMetrics Explorer</h1>
             <p>Explore Nigeria's environmental sustainability indicators.</p>
-        </header>
-    
+        </section>
         <section id="indicators-container">
             <h2>Environmental Indicators</h2>
             <p id="loading-message">Loading environmental data...</p>
         </section>
-        <section id="charts-container">
-            <h2>Historical Environmental Trends</h2>
-        
-            <div class="chart-card">
-                <h3>Forest Area</h3>
-                <canvas id="forest-chart"></canvas>
+        <section id="filters-container">
+            <h2>Explore Historical Data</h2>
+
+            <div class="filter-group">
+                <label for="indicator-filter">Select an indicator:</label>
+
+                <select id="indicator-filter">
+                    <option value="forest-chart">Forest Area</option>
+                    <option value="renewable-chart">Renewable Energy Consumption</option>
+                    <option value="co2-chart">CO2 Emissions Per Capita</option>
+                </select>
             </div>
-        
-            <div class="chart-card">
-                <h3>Renewable Energy Consumption</h3>
-                <canvas id="renewable-chart"></canvas>
+            <div class="filter-group">
+                <label for="start-year-filter">From year:</label>
+                <select id="start-year-filter">
+                    <option value="">Select start year</option>
+                </select>
             </div>
-        
-            <div class="chart-card">
-                <h3>CO2 Emissions Per Capita</h3>
-                <canvas id="co2-chart"></canvas>
+
+            <div class="filter-group">
+                <label for="end-year-filter">To year:</label>
+                <select id="end-year-filter">
+                    <option value="">Select end year</option>
+                </select>
             </div>
         </section>
+        <section id="charts-container">
+            <h2>Historical Environmental Trends</h2>
+
+            <div class="chart-card">
+                <h3>Forest Area</h3>
+                <div id="forest-chart" class="chart-container">
+                    <p>Historical data will appear here.</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>Renewable Energy Consumption</h3>
+                <div id="renewable-chart" class="chart-container">
+                    <p>Historical data will appear here.</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>CO2 Emissions Per Capita</h3>
+                <div id="co2-chart" class="chart-container">
+                    <p>Historical data will appear here.</p>
+                </div>
+            </div>
+        </section>
+        <section id="indicator-info">
+            <h2>About This Indicator</h2>
+
+            <div id="indicator-info-content">
+                <p>Select an indicator to view its information.</p>
+            </div>
+        </section>
+        <section id="sources">
+            <h2>Data Sources</h2>
+            <p>
+                GreenMetrics Explorer uses environmental data from the
+                following external sources:
+            </p>
+
+            <ul>
+                <li>
+                    <a href="https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NG" target="_blank"
+                        rel="noopener noreferrer">
+                        World Bank: Forest Area
+                    </a>
+                </li>
+                <li>
+                    <a href="https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=NG" target="_blank"
+                        rel="noopener noreferrer">
+                        World Bank: Renewable Energy Consumption
+                    </a>
+                </li>
+                <li>
+                    <a href="https://ourworldindata.org/grapher/co-emissions-per-capita" target="_blank"
+                        rel="noopener noreferrer">
+                        Our World in Data: CO2 Emissions Per Capita
+                    </a>
+                </li>
+            </ul>
+        </section>
     </main>
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 GreenMetrics Explorer</p>
+            <p>
+                Environmental data provided by
+                <a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">
+                    World Bank
+                </a>
+                and
+                <a href="https://ourworldindata.org/" target="_blank" rel="noopener noreferrer">
+                    Our World in Data
+                </a>.
+            </p>
+            <a href="#home">Back to top</a>
+        </div>
+    </footer>
 </body>
 </html>

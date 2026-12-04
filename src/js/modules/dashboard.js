@@ -25,7 +25,13 @@ export function displayIndicators(indicators) {
       </p>
       <p>
         <strong>Data source:</strong>
-        ${indicator.source}
+        <a
+          href="${indicator.sourceUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${indicator.source}
+        </a>
       </p>
     `;
 

@@ -1,88 +1,381 @@
+/* =========================================
+   GreenMetrics Explorer
+   Visual identity and global styles
+========================================= */
+
+:root {
+    --forest-green: #183D32;
+    --leaf-green: #34865C;
+    --soft-green: #B7E4C7;
+    --off-white: #F4F7F4;
+    --dark-text: #26332D;
+    --white: #FFFFFF;
+    --border-color: #DCE5DD;
+    --muted-text: #526158;
+
+    --card-radius: 12px;
+    --card-shadow: 0 3px 12px rgba(24, 61, 50, 0.08);
+}
+
 /* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
-    background-color: #f4f7f4;
-    color: #333;
+    padding: 24px;
+    background-color: var(--off-white);
+    color: var(--dark-text);
+    font-family: "Inter", Arial, sans-serif;
+    line-height: 1.6;
 }
 
 main {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
-header {
-    margin-bottom: 30px;
+/* Headings and typography */
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", Arial, sans-serif;
+    line-height: 1.3;
 }
 
-/* Dashboard heading */
 h1 {
-    color: #245c3a;
+    margin-bottom: 8px;
+    color: var(--forest-green);
+    font-size: 2rem;
 }
 
 h2 {
     margin-bottom: 20px;
+    color: var(--forest-green);
+    font-size: 1.5rem;
 }
 
-/* Indicator cards */
+h3 {
+    color: var(--forest-green);
+    font-size: 1.1rem;
+}
+
+header {
+    margin-bottom: 36px;
+}
+
+header p {
+    color: var(--muted-text);
+}
+
+/* Environmental indicator cards */
+
 #indicators-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
 }
 
+#indicators-container>h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
 .indicator-card {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 22px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    animation: fade-in-up 0.5s ease both;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.indicator-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(24, 61, 50, 0.25);
+    border: 2px solid var(--leaf-green);
 }
 
 .indicator-card h3 {
-    color: #245c3a;
     margin-top: 0;
 }
 
 .indicator-card p {
-    line-height: 1.5;
+    font-size: 0.9rem;
 }
 
 .indicator-value {
     margin: 20px 0;
+    padding: 14px;
+    background-color: var(--off-white);
+    border-left: 4px solid var(--leaf-green);
+    border-radius: 4px;
 }
 
 .indicator-value span {
     display: block;
+    color: var(--forest-green);
     font-size: 2rem;
-    font-weight: bold;
-    color: #245c3a;
+    font-weight: 700;
 }
 
 .indicator-value small {
     display: block;
     margin-top: 5px;
-    color: #666;
+    color: var(--muted-text);
 }
 
+/* Historical charts */
+
 #charts-container {
-    margin-top: 40px;
+    margin-top: 44px;
+}
+
+#charts-container>h2 {
+    margin-bottom: 20px;
 }
 
 .chart-card {
-    background-color: white;
-    padding: 20px;
     margin-bottom: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 22px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    animation: fade-in-up 0.6s ease both;
 }
 
 .chart-card h3 {
-    color: #245c3a;
     margin-top: 0;
 }
 
-.chart-card canvas {
+.chart-container {
     width: 100%;
-    max-height: 350px;
+    min-height: 280px;
+    overflow-x: auto;
+}
+
+.chart-container p {
+    padding: 80px 10px;
+    color: var(--muted-text);
+    text-align: center;
+}
+
+/* SVG chart styling */
+
+.historical-chart {
+    display: block;
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+}
+
+.chart-gridline {
+    stroke: var(--border-color);
+    stroke-width: 1;
+}
+
+.chart-axis-label {
+    fill: var(--dark-text);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 11px;
+}
+
+.chart-line {
+    fill: none;
+    stroke: var(--leaf-green);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.chart-point {
+    fill: var(--forest-green);
+    stroke: var(--white);
+    stroke-width: 1;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+    outline: 3px solid var(--leaf-green);
+    outline-offset: 3px;
+}
+
+/* CSS animation */
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Application header and navigation */
+
+.site-header {
+    background-color: var(--forest-green);
+    padding: 16px 24px;
+    margin: -24px -24px 36px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    color: var(--white);
+    text-decoration: none;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.main-navigation a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.main-navigation a:hover {
+    color: var(--soft-green);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.intro-section {
+    margin-bottom: 36px;
+}
+
+.intro-section h1 {
+    margin-bottom: 8px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    .indicator-card,
+    .chart-card {
+        padding: 16px;
+    }
+
+    .site-header {
+        margin: -16px -16px 28px;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: transparent;
+        border: none;
+        padding: 8px;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background-color: var(--white);
+        border-radius: 2px;
+    }
+
+    .main-navigation {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .main-navigation.is-open {
+        display: flex;
+    }
+
+    .site-footer {
+        margin: 48px -16px -16px;
+    }
+}
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Application footer */
+.site-footer {
+    background-color: var(--forest-green);
+    color: var(--white);
+    padding: 24px;
+    margin: 48px -24px -24px;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.site-footer a {
+    color: var(--soft-green);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-footer p {
+    margin: 8px 0;
 }

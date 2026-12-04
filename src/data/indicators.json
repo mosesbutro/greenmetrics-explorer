@@ -1,0 +1,42 @@
+
+{
+  "country": {
+    "name": "Nigeria",
+    "code": "NGA"
+  },
+  "indicators": [
+    {
+      "id": "forest-area",
+      "name": "Forest Area",
+      "description": "Forest area as a percentage of total land area.",
+      "indicatorCode": "AG.LND.FRST.ZS",
+      "unit": "% of land area",
+      "source": "World Bank",
+      "sourceUrl": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NG",
+      "dataUrl": "https://api.worldbank.org/v2/country/NGA/indicator/AG.LND.FRST.ZS?format=json&per_page=100",
+      "dataFormat": "JSON"
+    },
+    {
+      "id": "renewable-energy",
+      "name": "Renewable Energy Consumption",
+      "description": "Renewable energy consumption as a percentage of total final energy consumption.",
+      "indicatorCode": "EG.FEC.RNEW.ZS",
+      "unit": "% of final energy consumption",
+      "source": "World Bank",
+      "sourceUrl": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=NG",
+      "dataUrl": "https://api.worldbank.org/v2/country/NGA/indicator/EG.FEC.RNEW.ZS?format=json&per_page=100",
+      "dataFormat": "JSON"
+    },
+    {
+      "id": "co2-emissions",
+      "name": "CO2 Emissions Per Capita",
+      "description": "Annual CO2 emissions per person.",
+      "indicatorCode": "co-emissions-per-capita",
+      "unit": "Tonnes per person",
+      "source": "Our World in Data",
+      "sourceUrl": "https://ourworldindata.org/grapher/co-emissions-per-capita",
+      "dataUrl": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv?v=1&csvType=full&useColumnShortNames=false",
+      "dataFormat": "CSV"
+    }
+  ]
+}
