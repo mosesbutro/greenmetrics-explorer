@@ -1,0 +1,27 @@
+{
+  "name": "greenmetrics-explorer",
+  "version": "1.0.0",
+  "description": "GreenMetrics Explorer is a web application\r that helps users explore environmental\r indicators for Nigeria over time.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint src/js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosesbutro/greenmetrics-explorer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mosesbutro/greenmetrics-explorer/issues"
+  },
+  "homepage": "https://github.com/mosesbutro/greenmetrics-explorer#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

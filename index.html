@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GreenMetrics Explorer | Nigeria Environmental Dashboard</title>
+    <meta name="description" content="WDD 330 - Final Project | GreenMetrics Explorer - Moses Butro Jeremiah">
+    <meta name="author" content="Moses Butro Jeremiah">
+    <title>WDD 330 | GreenMetrics Explorer | Nigeria Environmental Dashboard</title>
     <script type="module" src="./src/js/main.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,14 +13,24 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./src/css/style.css">
-    <link rel="icon" href="data:,">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/greenmetrics-icon.svg">
 </head>
 <body>
     <header class="site-header">
         <div class="header-content">
             <a href="#home" class="brand">
+                <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                    <rect x="0" y="0" width="96" height="96" rx="21" fill="#1B4332" />
+                
+                    <g transform="translate(24.8 24) scale(2)" stroke="#A8DCBE" stroke-width="1.75" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                    </g>
+                </svg>
                 <span class="brand-name">GreenMetrics Explorer</span>
             </a>
+
 
             <nav id="main-navigation" class="main-navigation" aria-label="Main navigation">
                 <a href="#home">Home</a>
@@ -39,36 +51,57 @@
         <section class="intro-section">
             <h1>GreenMetrics Explorer</h1>
             <p>Explore Nigeria's environmental sustainability indicators.</p>
+            <p id="intro-p">Understand the data. Explore the trends. Track sustainability.</p>
         </section>
         <section id="indicators-container">
             <h2>Environmental Indicators</h2>
             <p id="loading-message">Loading environmental data...</p>
         </section>
+        <p id="data-status" role="status" aria-live="polite"></p>
         <section id="filters-container">
             <h2>Explore Historical Data</h2>
-
             <div class="filter-group">
-                <label for="indicator-filter">Select an indicator:</label>
-
-                <select id="indicator-filter">
-                    <option value="forest-chart">Forest Area</option>
-                    <option value="renewable-chart">Renewable Energy Consumption</option>
-                    <option value="co2-chart">CO2 Emissions Per Capita</option>
-                </select>
+                <label class="filter-control" for="country-filter">
+                    <span>Country:</span>
+                    <select id="country-filter">
+                        <option value="NGA">Nigeria</option>
+                        <option value="GHA">Ghana</option>
+                        <option value="KEN">Kenya</option>
+                        <option value="ZAF">South Africa</option>
+                        <option value="USA">United States</option>
+                    </select>
+                </label>
             </div>
+            
             <div class="filter-group">
-                <label for="start-year-filter">From year:</label>
-                <select id="start-year-filter">
-                    <option value="">Select start year</option>
-                </select>
+                <label class="filter-control" for="indicator-filter">
+                    <span>Indicator:</span>
+                    <select id="indicator-filter">
+                        <option value="forest-chart">Forest Area</option>
+                        <option value="renewable-chart">Renewable Energy Consumption</option>
+                        <option value="co2-chart">CO2 Emissions Per Capita</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-control" for="start-year-filter">
+                    <span>From:</span>
+                    <select id="start-year-filter">
+                        <option value="">Select start year</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-control" for="end-year-filter">
+                    <span>To:</span>
+                    <select id="end-year-filter">
+                        <option value="">Select end year</option>
+                    </select>
+                </label>
             </div>
 
-            <div class="filter-group">
-                <label for="end-year-filter">To year:</label>
-                <select id="end-year-filter">
-                    <option value="">Select end year</option>
-                </select>
-            </div>
         </section>
         <section id="charts-container">
             <h2>Historical Environmental Trends</h2>
@@ -94,40 +127,62 @@
                 </div>
             </div>
         </section>
-        <section id="indicator-info">
+        <section id="indicator-info" class="indicator-info">
             <h2>About This Indicator</h2>
-
+        
+            <p class="indicator-intro">
+                Learn about the environmental indicators, their definitions,
+                measurement units and historical coverage.
+            </p>
+        
             <div id="indicator-info-content">
                 <p>Select an indicator to view its information.</p>
             </div>
         </section>
-        <section id="sources">
+        <section id="sources" class="data-sources">
             <h2>Data Sources</h2>
+        
             <p>
-                GreenMetrics Explorer uses environmental data from the
-                following external sources:
+                Explore the original datasets behind these environmental indicators.
             </p>
-
-            <ul>
-                <li>
-                    <a href="https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NG" target="_blank"
-                        rel="noopener noreferrer">
-                        World Bank: Forest Area
-                    </a>
-                </li>
-                <li>
-                    <a href="https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=NG" target="_blank"
-                        rel="noopener noreferrer">
-                        World Bank: Renewable Energy Consumption
-                    </a>
-                </li>
-                <li>
-                    <a href="https://ourworldindata.org/grapher/co-emissions-per-capita" target="_blank"
-                        rel="noopener noreferrer">
-                        Our World in Data: CO2 Emissions Per Capita
-                    </a>
-                </li>
-            </ul>
+        
+            <div class="source-links">
+                <a href="https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=NG" target="_blank"
+                    rel="noopener noreferrer" class="source-button">
+                    <svg class="source-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 5h6v6"></path>
+                        <path d="m19 5-9 9"></path>
+                        <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                    <span>Forest Area</span>
+                    <small>World Bank</small>
+                </a>
+        
+                <a href="https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=NG" target="_blank"
+                    rel="noopener noreferrer" class="source-button">
+                    <svg class="source-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 5h6v6"></path>
+                        <path d="m19 5-9 9"></path>
+                        <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                    <span>Renewable Energy</span>
+                    <small>World Bank</small>
+                </a>
+        
+                <a href="https://ourworldindata.org/grapher/co-emissions-per-capita" target="_blank" rel="noopener noreferrer"
+                    class="source-button">
+                    <svg class="source-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13 5h6v6"></path>
+                        <path d="m19 5-9 9"></path>
+                        <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"></path>
+                    </svg>
+                    <span>CO₂ Emissions</span>
+                    <small>Our World in Data</small>
+                </a>
+            </div>
         </section>
     </main>
     <footer class="site-footer">

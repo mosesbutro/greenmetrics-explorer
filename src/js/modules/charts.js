@@ -11,9 +11,15 @@ export function renderHistoricalChart(containerId, indicator) {
   const observations = indicator.observations;
 
   if (!observations || observations.length === 0) {
-    container.textContent = "No historical data available.";
-    return;
-  }
+  container.replaceChildren();
+
+  const message = document.createElement("p");
+  message.textContent = "No historical data available.";
+  message.classList.add("no-data-message");
+
+  container.appendChild(message);
+  return;
+}
 
   // Chart dimensions
   const width = 720;

@@ -3,8 +3,12 @@ import { parseCSVLine } from "../utils/csvParser.js";
 const OWID_URL =
   "https://ourworldindata.org/grapher/co-emissions-per-capita.csv?v=1&csvType=full&useColumnShortNames=false";
 
-export async function getNigeriaCO2Data() {
+export async function getCO2Data(countryCode) {
   try {
+    if (!countryCode) {
+      throw new Error("A country code is required to retrieve CO2 data.");
+    }
+
     const response = await fetch(OWID_URL);
 
     if (!response.ok) {
@@ -16,7 +20,6 @@ export async function getNigeriaCO2Data() {
 
     const headers = parseCSVLine(lines[0]);
 
-    const entityIndex = headers.indexOf("Entity");
     const codeIndex = headers.indexOf("Code");
     const yearIndex = headers.indexOf("Year");
 
@@ -24,7 +27,7 @@ export async function getNigeriaCO2Data() {
       /emission/i.test(header) && /per capita/i.test(header)
     );
 
-    if ([entityIndex, yearIndex, valueIndex].includes(-1)) {
+    if ([codeIndex, yearIndex, valueIndex].includes(-1)) {
       throw new Error("Required OWID CSV columns were not found.");
     }
 
@@ -33,11 +36,9 @@ export async function getNigeriaCO2Data() {
     for (let i = 1; i < lines.length; i++) {
       const row = parseCSVLine(lines[i]);
 
-      const isNigeria = codeIndex >= 0
-        ? row[codeIndex] === "NGA"
-        : row[entityIndex] === "Nigeria";
-
-      if (!isNigeria) continue;
+      if (row[codeIndex] !== countryCode.toUpperCase()) {
+        continue;
+      }
 
       const year = Number(row[yearIndex]);
       const rawValue = row[valueIndex];
